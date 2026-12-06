@@ -1,0 +1,5 @@
+{
+  "files.autoSave": "off",
+  "cucumber.features": ["test/integration/features/**/*.feature"],
+  "cucumber.glue": ["test/integration/steps/**/*.ts"]
+}

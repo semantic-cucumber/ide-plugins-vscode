@@ -1,0 +1,14 @@
+{
+  "files.autoSave": "off",
+  "workbench.colorTheme": "Default Dark Modern",
+  "workbench.startupEditor": "none",
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "chat.commandCenter.enabled": false,
+  "chat.disableAIFeatures": true,
+  "workbench.layoutControl.enabled": false,
+  "window.commandCenter": false,
+  "git.openRepositoryInParentFolders": "never",
+  "git.enabled": false,
+  "testing.openTesting": "neverOpen",
+  "testing.automaticallyOpenTestResults": "neverOpen"
+}

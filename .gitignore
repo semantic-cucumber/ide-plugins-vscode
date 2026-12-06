@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.vsix
+dist-test/
+.vscode-test/
+test/integration/workspace/.vscode/
+test/integration/workspace/reports/ide/
+.idea/

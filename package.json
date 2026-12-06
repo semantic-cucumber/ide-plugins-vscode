@@ -1,0 +1,253 @@
+{
+  "name": "semantic-cucumber-vscode",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "0.1.0",
+  "publisher": "semantic-cucumber",
+  "license": "MIT",
+  "homepage": "https://semantic-cucumber.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/semantic-cucumber/ide-plugins-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/semantic-cucumber/ide-plugins-vscode/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Testing"
+  ],
+  "activationEvents": [
+    "workspaceContains:**/semantic-cucumber.json",
+    "workspaceContains:**/*.feature"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "%untrustedWorkspaces%"
+    }
+  },
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "semanticCucumber.showActorView",
+        "title": "%command.showActorView%",
+        "category": "%category%"
+      },
+      {
+        "command": "semanticCucumber.refresh",
+        "title": "%command.refresh%",
+        "category": "%category%"
+      },
+      {
+        "command": "semanticCucumber.searchScenarios",
+        "title": "%command.searchScenarios%",
+        "category": "%category%",
+        "icon": "$(search)"
+      },
+      {
+        "command": "semanticCucumber.stopEnvironment",
+        "title": "%command.stopEnvironment%",
+        "category": "%category%"
+      },
+      {
+        "command": "semanticCucumber.showSettings",
+        "title": "%command.showSettings%",
+        "category": "%category%",
+        "icon": "$(gear)"
+      }
+    ],
+    "configuration": [
+      {
+        "title": "%section.project%",
+        "properties": {
+          "semanticCucumber.report": {
+            "type": "string",
+            "default": "**/semantic-report.html",
+            "description": "%setting.report%"
+          },
+          "semanticCucumber.node": {
+            "type": "string",
+            "default": "node",
+            "description": "%setting.node%"
+          }
+        }
+      },
+      {
+        "title": "%section.featureFiles%",
+        "properties": {
+          "semanticCucumber.featureFiles.useCaseLens": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%setting.featureFiles.useCaseLens%"
+          },
+          "semanticCucumber.featureFiles.boxLens": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%setting.featureFiles.boxLens%"
+          },
+          "semanticCucumber.featureFiles.caseBadge": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%setting.featureFiles.caseBadge%"
+          },
+          "semanticCucumber.featureFiles.actorColors": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%setting.featureFiles.actorColors%"
+          },
+          "semanticCucumber.dimPlainSteps": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%setting.dimPlainSteps%"
+          },
+          "semanticCucumber.featureFiles.migrationStatusBar": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%setting.featureFiles.migrationStatusBar%"
+          },
+          "semanticCucumber.featureFiles.undefinedSteps": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%setting.featureFiles.undefinedSteps%"
+          },
+          "semanticCucumber.featureFiles.runFindings": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%setting.featureFiles.runFindings%"
+          },
+          "semanticCucumber.featureFiles.severalActs": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%setting.featureFiles.severalActs%"
+          },
+          "semanticCucumber.featureFiles.scopeHovers": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%setting.featureFiles.scopeHovers%"
+          },
+          "semanticCucumber.featureFiles.siblingHovers": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%setting.featureFiles.siblingHovers%"
+          }
+        }
+      },
+      {
+        "title": "%section.code%",
+        "properties": {
+          "semanticCucumber.code.usageLenses": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%setting.code.usageLenses%"
+          },
+          "semanticCucumber.code.siblingLens": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%setting.code.siblingLens%"
+          },
+          "semanticCucumber.code.caseChecklist": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%setting.code.caseChecklist%"
+          },
+          "semanticCucumber.code.actorViewLens": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%setting.code.actorViewLens%"
+          }
+        }
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "semanticCucumber",
+          "title": "%container%",
+          "icon": "media/scenarios.svg"
+        }
+      ]
+    },
+    "views": {
+      "semanticCucumber": [
+        {
+          "type": "webview",
+          "id": "semanticCucumber.scenarioSearch",
+          "name": "%view.scenarios%"
+        }
+      ]
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "command": "semanticCucumber.searchScenarios",
+          "when": "resourceExtname == .feature",
+          "group": "navigation"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "semanticCucumber.showSettings",
+          "when": "view == semanticCucumber.scenarioSearch",
+          "group": "navigation"
+        }
+      ]
+    },
+    "semanticTokenTypes": [
+      {
+        "id": "actorType",
+        "superType": "type",
+        "description": "An actor type a step mentions (customer, merchandiser…)."
+      },
+      {
+        "id": "namedActor",
+        "superType": "variable",
+        "description": "A name a step of the scenario presented (\"Marie\" is a customer)."
+      }
+    ],
+    "semanticTokenScopes": [
+      {
+        "scopes": {
+          "actorType": [
+            "entity.name.type.class"
+          ],
+          "namedActor": [
+            "variable.other.constant"
+          ]
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.dom-tests.json",
+    "test": "vitest run",
+    "package": "npm run build && vsce package --no-dependencies --no-rewrite-relative-links",
+    "test:integration": "tsx tools/write-integration-workspace.ts && npm run build && esbuild test/integration/suite.ts --bundle --platform=node --format=cjs --external:vscode --outfile=dist-test/suite.js && tsx test/integration/launch.ts",
+    "preview-box": "tsx tools/preview-box.ts",
+    "preview-composer": "tsx tools/preview-composer.ts"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@semantic-cucumber/cucumber": "^0.1.0",
+    "@semantic-cucumber/system": "^0.1.0",
+    "@types/node": "^22.20.5",
+    "@types/vscode": "^1.90.0",
+    "@vscode/codicons": "^0.0.46-24",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.0.0",
+    "esbuild": "^0.28.2",
+    "happy-dom": "^15.11.7",
+    "tsx": "^4.23.15",
+    "typescript": "^5.5.4",
+    "vitest": "^2.1.9"
+  },
+  "l10n": "./l10n"
+}

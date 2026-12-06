@@ -1,0 +1,12 @@
+{
+  "name": "ide-web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The extension played in VS Code served in a browser, by semantic-cucumber and its replay.",
+  "scripts": {
+    "link-library": "ln -sfn \"$SEMANTIC_CUCUMBER_REPO/node_modules\" node_modules",
+    "ti": "semantic-cucumber run --no-serve",
+    "ti:with-cucumber": "IDE_EXTENSIONS=../../../.vscode-test/web/extensions-with-cucumber semantic-cucumber run --no-serve test/integration/features-with-cucumber"
+  }
+}

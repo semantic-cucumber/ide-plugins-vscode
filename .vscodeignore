@@ -1,0 +1,11 @@
+**
+!dist/extension.js
+!dist/codicons/**
+!package.json
+!README.md
+!LICENSE
+!media/**
+!images/**
+!package.nls.json
+!package.nls.fr.json
+!l10n/**
