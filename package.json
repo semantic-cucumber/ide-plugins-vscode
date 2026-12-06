@@ -2,7 +2,7 @@
   "name": "semantic-cucumber-vscode",
   "displayName": "%displayName%",
   "description": "%description%",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "semantic-cucumber",
   "license": "MIT",
   "homepage": "https://semantic-cucumber.dev",
@@ -227,7 +227,7 @@
     "watch": "node esbuild.mjs --watch",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.dom-tests.json",
     "test": "vitest run",
-    "package": "npm run build && vsce package --no-dependencies --no-rewrite-relative-links",
+    "package": "npm run build && vsce package --no-dependencies --baseImagesUrl https://raw.githubusercontent.com/semantic-cucumber/ide-plugins-vscode/main/ --baseContentUrl https://github.com/semantic-cucumber/ide-plugins-vscode/blob/main/",
     "test:integration": "tsx tools/write-integration-workspace.ts && npm run build && esbuild test/integration/suite.ts --bundle --platform=node --format=cjs --external:vscode --outfile=dist-test/suite.js && tsx test/integration/launch.ts",
     "preview-box": "tsx tools/preview-box.ts",
     "preview-composer": "tsx tools/preview-composer.ts"
