@@ -12,13 +12,6 @@ const FEATURES = 'test/integration/features/ordering';
 const inThePanel = (page) => page.frameLocator('iframe.webview.ready').frameLocator('iframe#active-frame');
 const stepInTheEditor = (page, step) => page.locator(`.view-lines .view-line:has-text(${JSON.stringify(step)}) span span`).last();
 
-async function featureFile(page) {
-  await openForTheReadme(page, project, `${FEATURES}/place-order.feature`);
-  await stepInTheEditor(page, 'an order of 2 "mug-blue" is recorded for Alice as "CONFIRMED"').hover();
-  await page.locator('.monaco-hover').filter({ hasText: 'db:orders' }).waitFor();
-  await page.waitForTimeout(800);
-}
-
 async function useCaseCases(page) {
   await openForTheReadme(page, project, 'test/integration/semantics/domains/ordering/use-cases.ts');
   await page.locator('.codelens-decoration:has-text("cases")').first().waitFor();
@@ -53,7 +46,6 @@ async function definitionWritten(page) {
 
 const { browser, page } = await openTheBrowser(2);
 const shots = [
-  ['01-feature-file.png', featureFile],
   ['06-use-case-cases.png', useCaseCases],
   ['08-settings.png', settings],
   ['03-definition-wizard.png', definitionWizard],

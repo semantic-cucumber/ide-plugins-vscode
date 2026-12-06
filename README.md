@@ -10,7 +10,7 @@ in each scenario, the systems set up or checked by each step, and the case
 measured in the last run. It can also help you create step definitions and use
 cases, and find scenarios by defect, complexity or run result.
 
-![A feature file: the use case and Box lenses above each scenario, the case badges, an actor coloured, and the hover of a step naming the system and the part it checks](images/01-feature-file.png)
+![A feature file: the use case and Box lenses above each scenario, the case badges and an actor coloured. The hover of a When names the use case and who plays it, the hover of a Then the system and the part it checks, and the Box lens opens the scenario as the last run measured it](images/01-feature-file.gif)
 
 The extension uses the language server provided by the version of
 semantic-cucumber installed in your project (`semantic-cucumber lsp`). The

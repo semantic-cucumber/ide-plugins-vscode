@@ -14,7 +14,8 @@ def load_frames(folder: Path):
     images = [Image.open(folder / frame["file"]).convert("RGB") for frame in frames]
     durations = [max(MINIMUM_FRAME_MS, later["at"] - earlier["at"]) for earlier, later in zip(frames, frames[1:])]
     durations.append(HOLD_LAST_MS)
-    return images, durations
+    kept = [index for index, frame in enumerate(frames) if not frame.get("skip")]
+    return [images[index] for index in kept], [durations[index] for index in kept]
 
 
 def merge_identical(images, durations):

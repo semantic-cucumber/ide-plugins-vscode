@@ -76,6 +76,7 @@ export async function record(name, scene, { outputFolder }) {
   await page.addInitScript(POINTER_SCRIPT);
   const frames = [];
   let recording = false;
+  let skipping = false;
   let capturing = Promise.resolve();
   const captureLoop = async () => {
     while (recording) {
@@ -83,7 +84,7 @@ export async function record(name, scene, { outputFolder }) {
       const file = `${String(frames.length).padStart(4, '0')}.png`;
       try {
         await page.screenshot({ path: join(framesFolder, file) });
-        frames.push({ file, at: startedAt });
+        frames.push({ file, at: startedAt, ...(skipping ? { skip: true } : {}) });
       } catch {
         // A navigation can close the page under a screenshot: the next one is taken on the new page.
       }
@@ -109,7 +110,10 @@ export async function record(name, scene, { outputFolder }) {
     start: () => { recording = true; capturing = captureLoop(); },
     pause: (milliseconds) => wait(milliseconds),
     async moveTo(locator) {
-      const target = await centreOf(locator);
+      await director.glideTo(await centreOf(locator));
+    },
+    /** Moves the pointer to a point of the page, as a hand would. */
+    async glideTo(target) {
       const distance = Math.hypot(target.x - pointer.x, target.y - pointer.y);
       const steps = Math.max(6, Math.round(distance / POINTER_SPEED_PX_PER_MS / 25));
       for (let step = 1; step <= steps; step += 1) {
@@ -124,7 +128,7 @@ export async function record(name, scene, { outputFolder }) {
       pointer = target;
       await drawPointer(target.x, target.y);
     },
-    async click(locator) {
+    async click(locator, { settle = 450, lead = 0 } = {}) {
       await director.moveTo(locator);
       await wait(200);
       await page.evaluate(([left, top]) => {
@@ -135,9 +139,21 @@ export async function record(name, scene, { outputFolder }) {
         document.body.append(ripple);
         setTimeout(() => ripple.remove(), 600);
       }, [pointer.x, pointer.y]);
+      await wait(lead);
       await page.mouse.click(pointer.x, pointer.y);
-      await wait(450);
+      await wait(settle);
     },
+    /** Leaves out of the animation the frames taken until the locator shows: a wait the reader need not sit through. */
+    async skipUntil(locator) {
+      skipping = true;
+      try {
+        await locator.waitFor({ state: 'visible', timeout: 60_000 });
+        await wait(300);
+      } finally {
+        skipping = false;
+      }
+    },
+    where: () => ({ ...pointer }),
     async showPointer() { await drawPointer(pointer.x, pointer.y); },
     runCommand: (command) => runCommand(page, command),
   };
